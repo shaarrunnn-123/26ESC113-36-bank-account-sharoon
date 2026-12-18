@@ -11,22 +11,25 @@ int main()
     struct Account acc[50];
     int count = 0;
     int choice, sno, i;
-    float amount;
+    float amount, total;
 
     do
     {
         printf("\n===== BANK ACCOUNT MANAGER =====\n");
         printf("1. Open Account\n");
         printf("2. Deposit Money\n");
-        printf("3. View All Accounts\n");
-        printf("4. Exit\n");
+        printf("3. Withdraw Money\n");
+        printf("4. View All Accounts\n");
+        printf("5. Exit\n");
 
         printf("Enter your choice: ");
         scanf("%d", &choice);
 
         switch(choice)
         {
+            // 1. OPEN ACCOUNT
             case 1:
+
                 if(count >= 50)
                 {
                     printf("Account storage is full!\n");
@@ -51,7 +54,10 @@ int main()
                 count++;
                 break;
 
+
+            // 2. DEPOSIT MONEY
             case 2:
+
                 printf("Enter account S.No: ");
                 scanf("%d", &sno);
 
@@ -79,7 +85,47 @@ int main()
                 }
                 break;
 
+
+            // 3. WITHDRAW MONEY
             case 3:
+
+                printf("Enter account S.No: ");
+                scanf("%d", &sno);
+
+                if(sno >= 1 && sno <= count)
+                {
+                    printf("Enter withdrawal amount: ");
+                    scanf("%f", &amount);
+
+                    if(amount <= 0)
+                    {
+                        printf("Invalid amount!\n");
+                    }
+                    else if(amount > acc[sno - 1].balance)
+                    {
+                        printf("Insufficient balance!\n");
+                    }
+                    else
+                    {
+                        acc[sno - 1].balance -= amount;
+
+                        printf("Withdrawal successful!\n");
+                        printf("Remaining Balance: %.2f\n",
+                               acc[sno - 1].balance);
+                    }
+                }
+                else
+                {
+                    printf("Account not found!\n");
+                }
+                break;
+
+
+            // 4. VIEW ALL ACCOUNTS
+            case 4:
+
+                total = 0;
+
                 if(count == 0)
                 {
                     printf("No accounts available!\n");
@@ -94,19 +140,28 @@ int main()
                                i + 1,
                                acc[i].name,
                                acc[i].balance);
+
+                        total += acc[i].balance;
                     }
+
+                    printf("\nTotal Bank Balance: %.2f\n", total);
                 }
                 break;
 
-            case 4:
+
+            // 5. EXIT
+            case 5:
+
                 printf("Thank you for using Bank Account Manager!\n");
                 break;
 
+
             default:
+
                 printf("Invalid choice!\n");
         }
 
-    } while(choice != 4);
+    } while(choice != 5);
 
     return 0;
 }
